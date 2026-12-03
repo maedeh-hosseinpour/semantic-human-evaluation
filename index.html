@@ -78,10 +78,11 @@
 
         <div class="explanation-section">
             <label for="explanation">
-                Why did you choose this rating? (Optional)
+                Why did you choose this rating? (Required)
             </label>
             <textarea id="explanation"
-                    placeholder="Explain your reason here..."></textarea>
+                    placeholder="Explain your reason here..."
+                required></textarea>
         </div>
 
         <button id="next" disabled>Continue</button>
@@ -238,13 +239,27 @@
             setStudy(study);
         }
 
+        function validateResponse() {
+            const selected = document.querySelector(
+                'input[name="similarity"]:checked'
+            );
+        
+            const explanation = document.getElementById(
+                "explanation"
+            ).value.trim();
+        
+            document.getElementById("next").disabled =
+                !selected || explanation.length === 0;
+        }
+        
         document.querySelectorAll(
             'input[name="similarity"]'
         ).forEach(radio => {
-            radio.addEventListener("change", function() {
-                document.getElementById("next").disabled = false;
-            });
+            radio.addEventListener("change", validateResponse);
         });
+
+document.getElementById("explanation")
+    .addEventListener("input", validateResponse);
 
         document.getElementById("next").addEventListener(
             "click", function() {
@@ -253,7 +268,9 @@
                     'input[name="similarity"]:checked'
                 );
 
-                if (!selected) return;
+                if (!selected ||
+                    !document.getElementById("explanation").value.trim()
+                ) return;
 
                 const study = getStudy();
 
