@@ -169,8 +169,8 @@ body {
     display: block;
     font-size: 16px;
     font-weight: 600;
-    color: #2c4574;
-    margin: 15px auto 10px;
+    color: #999;
+    margin: 15px auto 0px;
 }
 
 #progress-track {
@@ -179,7 +179,7 @@ body {
     height: 10px;
     background-color: #e5e7eb;
     border-radius: 10px;
-    margin: 0 auto 25px;
+    margin: 0 auto 0px;
     overflow: hidden;
 }
 
@@ -195,6 +195,9 @@ body {
 .sentence-column {
     flex: 1;
     min-width: 0;
+    font-size: 14px;
+    color: #999;
+    text-align: left;
 }
 
 .sentence-column .passage {
@@ -226,7 +229,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     width: 95%;
-    max-width: 900px;
+    max-width: 1000px;
     margin: 20px auto;
 }
 
@@ -244,16 +247,19 @@ body {
 
 .explanation-section {
     width: 90%;
-    max-width: 600px;
+    max-width: 698px;
     margin: 25px auto;
     text-align: left;
+    
 }
 
 .explanation-section label {
     display: block;
     margin-bottom: 10px;
-    font-size: 16px;
+    font-size: 18px;
     color: #1c2230b9;
+    font-style: bold;
+    
 }
 
 #explanation {
@@ -261,7 +267,7 @@ body {
     min-height: 90px;
     padding: 12px;
     font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-size: 12px;
     color: #1c2230b9;
     border: 1px solid #ccc;
     border-radius: 8px;
@@ -271,6 +277,6 @@ body {
 
 #next {
     width: 90%;
-    max-width: 600px;
+    max-width: 698px;
     border-radius: 8px;
 }
